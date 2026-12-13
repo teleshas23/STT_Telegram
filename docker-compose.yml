@@ -1,0 +1,64 @@
+services:
+  bot:
+    build: .
+    container_name: smart-voice-notes-bot
+    restart: unless-stopped
+    command: ["python", "bot.py"]
+    environment:
+      SECRETS_BACKEND: docker_secrets
+      OLLAMA_HOST: http://host.docker.internal:11434
+      LLM_MODEL: gemma4:e2b
+      WHISPER_MODEL: small
+      WHISPER_DEVICE: cpu
+      WHISPER_COMPUTE_TYPE: int8
+      WEBAPP_URL: http://localhost:8501
+    secrets:
+      - BOT_TOKEN
+      - SUPABASE_URL
+      - SUPABASE_KEY
+      - ENCRYPTION_MASTER_KEY
+      - WEBAPP_TOKEN_SECRET
+    volumes:
+      - ./data:/app/data
+      - ./temp_audio:/app/temp_audio
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  webapp:
+    build: .
+    container_name: smart-voice-notes-web
+    restart: unless-stopped
+    command: ["streamlit", "run", "webapp.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      SECRETS_BACKEND: docker_secrets
+      OLLAMA_HOST: http://host.docker.internal:11434
+      LLM_MODEL: gemma4:e2b
+      OLLAMA_EMBED_MODEL: bge-m3
+    secrets:
+      - SUPABASE_URL
+      - SUPABASE_KEY
+      - ENCRYPTION_MASTER_KEY
+      - WEBAPP_TOKEN_SECRET
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+secrets:
+  BOT_TOKEN:
+    file: ./secrets/bot_token
+  SUPABASE_URL:
+    file: ./secrets/supabase_url
+  SUPABASE_KEY:
+    file: ./secrets/supabase_key
+  ENCRYPTION_MASTER_KEY:
+    file: ./secrets/encryption_master_key
+  WEBAPP_TOKEN_SECRET:
+    file: ./secrets/webapp_token_secret

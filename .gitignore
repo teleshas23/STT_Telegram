@@ -1,0 +1,60 @@
+# === Виртуальное окружение и Python ===
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# === Секреты, ключи и локальные конфиги ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.secrets/
+secrets.json
+.webapp_url
+
+# === Базы данных, RAG-индексы и временные файлы ===
+data/*.sqlite
+data/*.sqlite3
+data/*.db
+data/*.sqlite3-*
+*.sqlite
+*.sqlite3
+*.db
+temp_audio/*
+!temp_audio/.gitkeep
+
+# === Бэкапы и логи ===
+backups/
+*.tar.gz
+*.zip
+*.log
+logs/
+
+# === Кэш и веса ML-моделей (Whisper / CTranslate2 / HuggingFace / ONNX) ===
+models/
+hf_cache/
+.cache/
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.gguf
+
+# === Редакторы и Ubuntu ===
+.vscode/
+.idea/
+*~
+.*.swp
+.*.swo
+.Trash-*

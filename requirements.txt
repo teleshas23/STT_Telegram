@@ -1,0 +1,9 @@
+aiogram>=3.13.0
+faster-whisper>=1.1.0
+numpy>=1.26.0
+ollama>=0.4.0
+supabase>=2.10.0
+streamlit>=1.40.0
+cryptography>=43.0.0
+keyring>=25.0.0
+pytest>=8.0.0
